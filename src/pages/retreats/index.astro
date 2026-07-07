@@ -5,20 +5,18 @@ import PageHero from '../../components/PageHero.astro';
 import Footer from '../../components/Footer.astro';
 import ImagePlaceholder from '../../components/ImagePlaceholder.astro';
 import { retreats } from '../../data/retreats';
-
-const retreat = retreats[0];
 ---
 
 <Layout
-  title="Retreat — The Empire Within"
-  description={retreat.shortDescription}
+  title="Retreats — The Empire Within"
+  description="Exclusive immersive sanctuaries by The Empire Within."
 >
   <Header />
   <main>
     <PageHero
-      eyebrow="Retreat"
-      title={retreat.title}
-      tagline={retreat.subtitle}
+      eyebrow="Retreats"
+      title="Exclusive Immersions"
+      tagline="The Empire Within and The Return: intimate seven-day sanctuaries in Bali."
       size="md"
     />
 
@@ -26,45 +24,49 @@ const retreat = retreats[0];
       <div class="retreat-listing__inner">
         <header class="retreat-listing__group-header reveal">
           <p class="retreat-listing__group-label">Invitation-only</p>
-          <h2 class="retreat-listing__group-heading">The silent restoration for the human behind the power.</h2>
+          <h2 class="retreat-listing__group-heading">Our exclusive immersive sanctuaries.</h2>
           <p class="retreat-listing__group-desc">
-            A Seven-day, high-end Immersive Sanctuary for Emotional and Somatic Mastery in the most secluded sanctuary in Bali.
+            Seven-day containers for depth, presence, rest, and emotional and somatic mastery.
           </p>
         </header>
 
         <div class="retreat-listing__grid">
-          <a class="retreat-card reveal-stagger" href={`/retreats/${retreat.slug}`}>
-            <div class="retreat-card__media">
-              <ImagePlaceholder
-                src={retreat.images?.[0]?.src}
-                alt={retreat.images?.[0]?.alt ?? retreat.title}
-                label={retreat.images?.[0]?.label ?? retreat.title}
-                aspectRatio="4 / 3"
-                rounded={false}
-              />
-            </div>
-            <div class="retreat-card__body">
-              <p class="retreat-card__category">{retreat.category}</p>
-              <h3 class="retreat-card__title">{retreat.title}</h3>
-              <p class="retreat-card__desc">{retreat.shortDescription}</p>
-              <dl class="retreat-card__meta">
-                <div>
-                  <dt>Duration</dt>
-                  <dd>{retreat.duration}</dd>
-                </div>
-                <div>
-                  <dt>Location</dt>
-                  <dd>{retreat.location}</dd>
-                </div>
-              </dl>
-              <span class="retreat-card__more">
-                View retreat
-                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                  <path d="M1 5H12.5M12.5 5L8.5 1M12.5 5L8.5 9" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-            </div>
-          </a>
+          {retreats.map((retreat) => (
+            <a class="retreat-card reveal-stagger" href={`/retreats/${retreat.slug}`}>
+              <div class="retreat-card__media">
+                <ImagePlaceholder
+                  src={retreat.images?.[0]?.src}
+                  alt={retreat.images?.[0]?.alt ?? retreat.title}
+                  label={retreat.images?.[0]?.label ?? retreat.title}
+                  aspectRatio="4 / 3"
+                  rounded={false}
+                />
+              </div>
+              <div class="retreat-card__body">
+                <p class="retreat-card__category">
+                  {retreat.slug === 'the-return' ? 'Next Exclusive Immersion' : retreat.category}
+                </p>
+                <h3 class="retreat-card__title">{retreat.title}</h3>
+                <p class="retreat-card__desc">{retreat.shortDescription}</p>
+                <dl class="retreat-card__meta">
+                  <div>
+                    <dt>Duration</dt>
+                    <dd>{retreat.duration}</dd>
+                  </div>
+                  <div>
+                    <dt>Location</dt>
+                    <dd>{retreat.location}</dd>
+                  </div>
+                </dl>
+                <span class="retreat-card__more">
+                  View retreat
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                    <path d="M1 5H12.5M12.5 5L8.5 1M12.5 5L8.5 9" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>
@@ -119,8 +121,7 @@ const retreat = retreats[0];
 
     &__grid {
       display: grid;
-      grid-template-columns: minmax(0, 640px);
-      justify-content: center;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: $space-2xl $space-xl;
 
       @include breakpoint-down($bp-md) {

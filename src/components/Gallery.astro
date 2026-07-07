@@ -10,6 +10,8 @@ interface Props {
 const { slug = 'empire-within-bali', eyebrow = 'This Season', kicker } = Astro.props;
 
 const retreat: Retreat = getRetreatBySlug(slug) ?? retreats[0];
+const nextRetreat = getRetreatBySlug('the-return');
+const nextImage = nextRetreat?.images?.[0];
 
 const methods = retreat.pillars.map((pillar) => pillar.label.toLowerCase());
 
@@ -85,6 +87,33 @@ const detailHref = `/retreats/${retreat.slug}`;
         <a class="featured-retreat__cta" href={detailHref}>View this retreat</a>
       </div>
     </div>
+
+    {nextRetreat && (
+      <article class="featured-retreat__next reveal">
+        <a class="featured-retreat__next-media" href={`/retreats/${nextRetreat.slug}`} aria-label={`View ${nextRetreat.title}`}>
+          {nextImage?.src ? (
+            <img
+              class="featured-retreat__next-img"
+              src={nextImage.src}
+              alt={nextImage.alt ?? ''}
+              loading="lazy"
+              decoding="async"
+              width="960"
+              height="1280"
+            />
+          ) : (
+            <div class="featured-retreat__placeholder" aria-hidden="true"></div>
+          )}
+        </a>
+        <div class="featured-retreat__next-copy">
+          <p class="featured-retreat__eyebrow">Next Exclusive Immersion</p>
+          <h3 class="featured-retreat__next-title">{nextRetreat.title}</h3>
+          <p class="featured-retreat__subtitle">{nextRetreat.subtitle}</p>
+          <p class="featured-retreat__excerpt">{nextRetreat.shortDescription}</p>
+          <a class="featured-retreat__secondary" href={`/retreats/${nextRetreat.slug}`}>View The Return</a>
+        </div>
+      </article>
+    )}
   </div>
 </section>
 
@@ -276,6 +305,53 @@ const detailHref = `/retreats/${retreat.slug}`;
       }
     }
 
+    &__next {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.72fr) 1fr;
+      gap: $space-3xl;
+      align-items: center;
+      margin-top: $space-5xl;
+      padding-top: $space-4xl;
+      border-top: 1px solid rgba($color-charcoal, 0.12);
+    }
+
+    &__next-media {
+      display: block;
+      overflow: hidden;
+      border-radius: $radius-md;
+      aspect-ratio: 4 / 5;
+      background: $color-warm-gray;
+    }
+
+    &__next-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform $transition-slow;
+    }
+
+    &__next-media:hover &__next-img {
+      transform: scale(1.04);
+    }
+
+    &__next-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $space-md;
+      text-align: left;
+    }
+
+    &__next-title {
+      font-family: $font-heading;
+      font-size: $text-3xl;
+      font-style: italic;
+      font-weight: $weight-regular;
+      color: $color-text-primary;
+      line-height: $leading-snug;
+    }
+
     @include breakpoint-down($bp-md) {
       padding: $space-3xl $space-lg;
 
@@ -292,6 +368,24 @@ const detailHref = `/retreats/${retreat.slug}`;
       &__actions {
         flex-direction: column;
         gap: $space-md;
+      }
+
+      &__next {
+        grid-template-columns: 1fr;
+        gap: $space-xl;
+        margin-top: $space-4xl;
+        padding-top: $space-3xl;
+      }
+
+      &__next-media {
+        max-width: 420px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      &__next-copy {
+        align-items: center;
+        text-align: center;
       }
     }
   }

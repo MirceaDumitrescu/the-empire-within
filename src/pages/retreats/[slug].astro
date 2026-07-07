@@ -7,6 +7,8 @@ import RetreatOverview from '../../components/RetreatOverview.astro';
 import PrivatePillars from '../../components/PrivatePillars.astro';
 import RetreatSchedule from '../../components/RetreatSchedule.astro';
 import RetreatGallery from '../../components/RetreatGallery.astro';
+import RetreatInclusions from '../../components/RetreatInclusions.astro';
+import PrivateAudience from '../../components/PrivateAudience.astro';
 import BookingCta from '../../components/BookingCta.astro';
 import { retreats, type Retreat } from '../../data/retreats';
 
@@ -27,6 +29,7 @@ const heroImage = retreat.images?.[0];
 const overviewImage = retreat.images?.[1] ?? heroImage;
 const heroImageLabel = heroImage?.label ?? 'Sanctuary';
 const overviewImageLabel = overviewImage?.label ?? heroImageLabel;
+const isReturn = retreat.slug === 'the-return';
 ---
 
 <Layout
@@ -51,29 +54,48 @@ const overviewImageLabel = overviewImage?.label ?? heroImageLabel;
     />
 
     <RetreatOverview
-      eyebrow="The Empire Within"
-      heading="The retreat"
+      eyebrow={retreat.title}
+      heading={isReturn ? 'Seven Days to Come Home to Yourself' : 'The retreat'}
       paragraphs={retreat.overview}
       imageSrc={overviewImage?.src}
       imageLabel={overviewImageLabel}
     />
 
     <PrivatePillars
-      eyebrow="What We Work With"
-      heading="Somatic rewiring, breath technologies, wealth frequency realignment."
+      eyebrow={isReturn ? 'Inside The Return' : 'What We Work With'}
+      heading={isReturn ? 'A quietly luxurious, feminine sanctuary away from the crowd.' : 'Somatic rewiring, breath technologies, wealth frequency realignment.'}
       pillars={retreat.pillars}
     />
 
     <RetreatSchedule
-      eyebrow="The Immersion"
-      heading="The practices inside the sanctuary."
+      eyebrow={isReturn ? 'Signature Inner Journeys' : 'The Immersion'}
+      heading={isReturn ? 'By Thempire Within™' : 'The practices inside the sanctuary.'}
       schedule={retreat.schedule}
     />
+
+    {isReturn && (
+      <RetreatInclusions
+        eyebrow="The Journey Embraces"
+        heading="Across seven days, your residency includes."
+        includes={retreat.includes}
+        notIncluded={retreat.notIncluded}
+      />
+    )}
+
+    {isReturn && (
+      <PrivateAudience
+        eyebrow="Who This Experience Is For"
+        heading="For the woman who already knows."
+        description="This retreat is not about fixing you or turning you into someone different. It is about meeting the woman you already are beneath the story and giving her proper time, space, and gentleness to breathe and simply be."
+        bullets={retreat.whoFor}
+        notFor={retreat.whoNotFor}
+      />
+    )}
 
     {retreat.images && retreat.images.length > 0 && (
       <RetreatGallery
         eyebrow="Bali"
-        heading="The most secluded sanctuary in Bali."
+        heading={isReturn ? 'A quietly luxurious sanctuary away from the crowd.' : 'The most secluded sanctuary in Bali.'}
         images={retreat.images}
       />
     )}
